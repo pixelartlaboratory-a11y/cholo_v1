@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@theme {
+  --font-sans: "Inter", "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-paper: #ffffff;
+  --color-card: #d8d5cc;
+  --color-ink: #171719;
+  --color-sand: #a99a86;
+  --color-clay: #756052;
+  --color-umber: #474440;
+  --color-gold: #e3d1a5;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #ffffff;
+  color: #171719;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+  /* a phone: no pull-to-refresh / rubber-band, no grey flash on tap, no long-press callout on the board */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* the board itself is not selectable, but text boxes are (iOS refuses to edit inside user-select: none) */
+.card-text,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+textarea,
+button {
+  font-family: inherit;
+}
+
+.card-text {
+  scrollbar-width: none;
+}
+.card-text::-webkit-scrollbar {
+  display: none;
+}
+
+.chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #d8d5cc;
+  background: #ffffff;
+  color: #474440;
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.chrome-btn:hover {
+  background: #d8d5cc;
+  border-color: #a99a86;
+}
+.chrome-btn[data-on="true"] {
+  background: #474440;
+  border-color: #474440;
+  color: #d8d5cc;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #474440;
+  color: #d8d5cc;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.35s ease both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 2px solid #d8d5cc;
+  border-top-color: #474440;
+  animation: spin 0.8s linear infinite;
+}
+
+.grp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(216, 213, 204, 0.12);
+  color: #d8d5cc;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.grp-btn:hover {
+  background: rgba(216, 213, 204, 0.28);
+}
+.grp-wide {
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@keyframes caret-blink {
+  0%, 55% {
+    opacity: 1;
+  }
+  56%, 100% {
+    opacity: 0;
+  }
+}
+.caret-blink {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+@keyframes mic-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+.mic-pulse {
+  animation: mic-pulse 2s ease-out infinite;
+}
+
+.card-text::selection {
+  background: transparent;
+}
